@@ -106,9 +106,7 @@
       <svg class="waves float" viewBox="0 0 300 90" style="width:240px;top:-30px;left:-60px;z-index:3;--rot:6deg" aria-hidden="true"><use href="#wavesSym"/></svg>
       <div class="stamp-shadow"><div class="stamp">
         <div class="player idle" id="player">
-          <video id="vid" preload="metadata" playsinline poster="img/video-cover.jpg">
-            <source src="video/tahtib-story.mp4" type="video/mp4">
-          </video>
+          <video id="vid" src="video/tahtib-story.mp4" preload="auto" playsinline poster="img/video-cover.jpg"></video>
           <button class="cover" id="cover" type="button" aria-label="شغّل فيديو حكاية التحطيب">
             <span class="cover-in">
               <span class="play-big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#292D60"/></svg></span>
@@ -116,13 +114,6 @@
               <span class="cover-note" id="coverNote">فيلم حكاية التحطيب</span>
             </span>
           </button>
-          <div class="no-video" id="noVideo" hidden>
-            <div>
-              <p>ملف فيديو الحكاية لسه ما اتضافش للموقع. تقدر تختار الفيديو من جهازك وتشغّله هنا بنفس المشغّل.</p>
-              <label class="btn small" for="vidFile">اختار ملف الفيديو</label>
-              <input type="file" id="vidFile" accept="video/*">
-            </div>
-          </div>
           <div class="controls" id="controls">
             <button class="cbtn" id="pp" type="button" aria-label="تشغيل">
               <svg viewBox="0 0 24 24" id="ppIcon" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>
