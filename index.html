@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>التحطيب المصري</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- shared SVG filters -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="wc" x="-20%" y="-20%" width="140%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="38" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="2.4"/>
+  </filter>
+  <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E7B477"/><stop offset=".35" stop-color="#C98A4E"/><stop offset=".7" stop-color="#A9663A"/><stop offset="1" stop-color="#7C4526"/>
+  </linearGradient>
+  <symbol id="stickSym" viewBox="0 0 1000 40">
+    <rect x="4" y="8" width="992" height="24" rx="12" fill="url(#wood)"/>
+    <path d="M30 15 C200 13 380 18 560 14 S860 17 980 15" stroke="#7C4526" stroke-width="1.6" fill="none" opacity=".55"/>
+    <path d="M40 24 C240 26 420 22 620 25 S880 23 975 25" stroke="#6B3A1E" stroke-width="1.2" fill="none" opacity=".45"/>
+    <ellipse cx="230" cy="20" rx="9" ry="6" fill="#7C4526" opacity=".7"/>
+    <ellipse cx="520" cy="19" rx="7" ry="5" fill="#7C4526" opacity=".7"/>
+    <ellipse cx="790" cy="21" rx="9" ry="6" fill="#7C4526" opacity=".7"/>
+    <rect x="4" y="8" width="70" height="24" rx="12" fill="#6B3A1E" opacity=".55"/>
+    <rect x="926" y="8" width="70" height="24" rx="12" fill="#6B3A1E" opacity=".55"/>
+    <path d="M20 12 H980" stroke="#fff" stroke-width="2.5" opacity=".35" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="wavesSym" viewBox="0 0 300 90">
+    <path d="M5 15 q18 -12 36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0"/>
+    <path d="M5 38 q18 -12 36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0"/>
+    <path d="M5 61 q18 -12 36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0"/>
+    <path d="M5 84 q18 -12 36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0"/>
+  </symbol>
+</svg>
+
+<nav class="nav" aria-label="التنقل بين أقسام الحكاية">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#F9C900" stroke-width="2.5"/><use href="#stickSym" x="2" y="14" width="36" height="12" transform="rotate(-40 20 20)"/><use href="#stickSym" x="2" y="14" width="36" height="12" transform="rotate(40 20 20)"/></svg>
+      التحطيب المصري
+    </a>
+    <ul>
+      <li><a class="lk" href="#top">البداية</a></li>
+      <li><a class="lk" href="#story">الحكاية</a></li>
+      <li><a class="lk" href="#stages">المراحل</a></li>
+      <li><a class="lk" href="#game">كمّل الصورة</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="stripes" aria-hidden="true">
+    <span style="top:6%;right:-4%;width:46%;height:180px"></span>
+    <span style="top:36%;left:-6%;width:38%;height:240px"></span>
+    <span style="bottom:2%;right:22%;width:30%;height:120px"></span>
+  </div>
+  <div class="blob" style="width:420px;height:380px;background:var(--beige);top:8%;left:2%" aria-hidden="true"></div>
+  <div class="blob" style="width:260px;height:240px;background:var(--terra);bottom:6%;left:30%;opacity:.25;animation-delay:-6s" aria-hidden="true"></div>
+  <canvas class="scratches" data-scratch="70" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="tag">حكاية العصا.. من النقوش للأفراح</p>
+      <h1 class="big">التحطيب<span class="l2">المصري</span></h1>
+      <svg class="brush" viewBox="0 0 320 22" aria-hidden="true"><path d="M8 14 C80 4 150 18 220 9 S300 12 312 10"/></svg>
+      <p class="sub">حكاية فن مصري.. من جذور التاريخ إلى روح الاحتفال.</p>
+      <a class="btn" href="#story" id="discoverBtn">اكتشف الحكاية
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14m0 0-6-6m6 6 6-6" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <div class="hero-art">
+      <svg class="hero-stick-bg" viewBox="0 0 1000 40" aria-hidden="true"><use href="#stickSym"/></svg>
+      <div class="stamp-shadow"><div class="stamp"><img src="img/poster1.jpg" alt="بوستر بداية التحطيب المصري القديم: مصريان قديمان يتبارزان بالعصي وسط نقوش فرعونية" width="1080" height="1350"></div></div>
+      <svg class="stick" viewBox="0 0 1000 40" aria-hidden="true"><use href="#stickSym"/></svg>
+      <svg class="waves float" viewBox="0 0 300 90" style="width:62%;bottom:4%;left:-26%;--rot:-4deg;z-index:4" aria-hidden="true"><use href="#wavesSym"/></svg>
+      <svg class="postmark float d2" viewBox="0 0 200 200" style="width:38%;top:-6%;right:-12%;z-index:4;--rot:-10deg" aria-hidden="true">
+        <circle cx="100" cy="100" r="88" fill="none" stroke="#fff" stroke-width="7"/>
+        <text x="100" y="92" text-anchor="middle" fill="#fff" font-family="Lalezar, sans-serif" font-size="46" transform="rotate(-12 100 100)">التحطيب</text>
+        <text x="100" y="140" text-anchor="middle" fill="#fff" font-family="Lalezar, sans-serif" font-size="46" transform="rotate(-12 100 100)">المصري</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- ============ STORY VIDEO ============ -->
+<section class="sec" id="story">
+  <div class="stripes" aria-hidden="true">
+    <span style="top:12%;left:-5%;width:34%;height:200px"></span>
+    <span style="bottom:10%;right:-4%;width:40%;height:160px"></span>
+  </div>
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="kicker">الفصل الأول</span>
+      <h2 class="big">حكاية التحطيب عبر الزمن</h2>
+      <svg class="brush" viewBox="0 0 320 22" aria-hidden="true"><path d="M8 14 C80 4 150 18 220 9 S300 12 312 10"/></svg>
+      <p>من آلاف السنين، بدأت حكاية التحطيب في مصر، واتطورت عبر الأجيال لحد ما أصبحت جزء من التراث والثقافة المصرية.</p>
+    </div>
+
+    <div class="player-frame">
+      <svg class="waves float" viewBox="0 0 300 90" style="width:240px;top:-30px;left:-60px;z-index:3;--rot:6deg" aria-hidden="true"><use href="#wavesSym"/></svg>
+      <div class="stamp-shadow"><div class="stamp">
+        <div class="player idle" id="player">
+          <video id="vid" preload="metadata" playsinline poster="img/video-cover.jpg">
+            <source src="video/tahtib-story.mp4" type="video/mp4">
+          </video>
+          <button class="cover" id="cover" type="button" aria-label="شغّل فيديو حكاية التحطيب">
+            <span class="cover-in">
+              <span class="play-big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#292D60"/></svg></span>
+              <span class="cover-title">شوف الحكاية من أولها</span>
+              <span class="cover-note" id="coverNote">فيلم حكاية التحطيب</span>
+            </span>
+          </button>
+          <div class="no-video" id="noVideo" hidden>
+            <div>
+              <p>ملف فيديو الحكاية لسه ما اتضافش للموقع. تقدر تختار الفيديو من جهازك وتشغّله هنا بنفس المشغّل.</p>
+              <label class="btn small" for="vidFile">اختار ملف الفيديو</label>
+              <input type="file" id="vidFile" accept="video/*">
+            </div>
+          </div>
+          <div class="controls" id="controls">
+            <button class="cbtn" id="pp" type="button" aria-label="تشغيل">
+              <svg viewBox="0 0 24 24" id="ppIcon" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>
+            </button>
+            <input class="rng" id="seek" type="range" min="0" max="1000" value="0" step="1" dir="rtl" aria-label="شريط تقدّم الفيديو">
+            <span class="time" id="time">0:00 / 0:00</span>
+            <button class="cbtn" id="mute" type="button" aria-label="كتم الصوت">
+              <svg viewBox="0 0 24 24" id="muteIcon" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+            </button>
+            <input class="rng vol" id="vol" type="range" min="0" max="1" step="0.05" value="1" dir="rtl" aria-label="مستوى الصوت">
+            <button class="cbtn" id="fs" type="button" aria-label="ملء الشاشة">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div></div>
+    </div>
+    <div class="video-cap"><span>من النقوش الفرعونية لساحات الصعيد</span><a href="#stages" class="hand" style="color:var(--navy)">بعد الفيلم: اتفرّج على المراحل الأربعة ←</a></div>
+  </div>
+</section>
+
+<!-- ============ TIMELINE ============ -->
+<section class="sec" id="stages">
+  <div class="stripes" aria-hidden="true">
+    <span style="top:4%;right:-6%;width:44%;height:220px"></span>
+    <span style="top:40%;left:-8%;width:36%;height:260px"></span>
+    <span style="bottom:6%;right:-2%;width:34%;height:200px"></span>
+  </div>
+  <canvas class="scratches" data-scratch="90" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">الفصل الثاني</span>
+      <h2 class="big">أربع مراحل.. حكاية واحدة</h2>
+      <svg class="brush" viewBox="0 0 320 22" aria-hidden="true"><path d="M8 14 C80 4 150 18 220 9 S300 12 312 10"/></svg>
+      <p>امشي مع السهم من أول نقش على جدران المعابد لحد ساحة الفرح. دوس على أي بوستر عشان تعرف حكاية المرحلة كاملة.</p>
+    </div>
+    <div class="timeline" id="timeline">
+      <svg class="tl-svg" id="tlSvg" aria-hidden="true">
+        <defs><marker id="arrowHead" viewBox="0 0 20 20" refX="10" refY="10" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 L7 10 z" class="head"/></marker></defs>
+        <path class="base" id="tlBase"/>
+        <path class="draw" id="tlDraw" marker-end="url(#arrowHead)"/>
+      </svg>
+      <!-- stages injected -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ PUZZLE ============ -->
+<section class="sec" id="game">
+  <div class="stripes" aria-hidden="true">
+    <span style="top:10%;left:-4%;width:40%;height:200px"></span>
+    <span style="bottom:12%;right:-6%;width:36%;height:240px"></span>
+  </div>
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="kicker">الفصل الأخير</span>
+      <h2 class="big">حكاية التحطيب.. كمّل الصورة!</h2>
+      <svg class="brush" viewBox="0 0 320 22" aria-hidden="true"><path d="M8 14 C80 4 150 18 220 9 S300 12 312 10"/></svg>
+      <p>بعد ما عرفت حكاية التحطيب ومراحل تطوره، تقدر تجمع أجزاء الحكاية بنفسك؟</p>
+    </div>
+
+    <div class="levels" id="levels" role="tablist" aria-label="مستويات اللعبة"></div>
+
+    <div class="table">
+      <aside class="side">
+        <div class="ref"><img id="refImg" src="img/poster1.jpg" alt="الصورة المرجعية للبوستر"><p id="refCap">الصورة الأصلية</p></div>
+        <div class="progress" aria-live="polite">
+          <div class="lbl"><span>القطع في مكانها</span><b id="progTxt">٠ / ٩</b></div>
+          <div class="bar"><i id="progBar"></i></div>
+        </div>
+        <div class="tools">
+          <button class="btn small" type="button" id="restart">ابدأ من جديد</button>
+          <button class="btn small ghost" type="button" id="ghostBtn" aria-pressed="false">إظهار ظل الصورة</button>
+        </div>
+        <p class="hint">اسحب القطعة وحطّها في مكانها على اللوحة، أو دوس على القطعة وبعدين دوس على مكانها. القطعة الصح بتثبت لوحدها.</p>
+      </aside>
+      <div class="play">
+        <div class="board-wrap"><div class="board" id="board" aria-label="لوحة البازل"></div></div>
+        <div class="tray" id="tray" aria-label="القطع المتلخبطة"><div class="tray-title">القطع المتلخبطة</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="win" id="win" hidden role="dialog" aria-modal="true" aria-labelledby="winTitle">
+  <div class="win-bg"></div>
+  <canvas id="confetti"></canvas>
+  <div class="stamp-shadow"><div class="stamp win-card" style="--r:12px">
+    <div class="stamp-inner"></div>
+    <img class="win-mini" id="winImg" src="img/poster1.jpg" alt="">
+    <h3 id="winTitle">برافو! كملت حكاية من حكايات التراث المصري.</h3>
+    <p id="winSub"></p>
+    <div class="row">
+      <button class="btn small" type="button" id="winNext">البوستر اللي بعده</button>
+      <button class="btn small ghost" type="button" id="winAgain">العب بنفس البوستر تاني</button>
+    </div>
+  </div></div>
+</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-bg" data-close></div>
+  <div class="panel" id="panel">
+    <button class="x" type="button" data-close aria-label="اقفل">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+    </button>
+    <div class="panel-art anim"><div class="stamp-shadow"><div class="stamp"><img id="mImg" src="img/poster1.jpg" alt=""></div></div></div>
+    <div class="panel-body">
+      <div class="panel-dots" id="mDots"></div>
+      <div class="num anim" id="mNum">٠١</div>
+      <div class="era anim" id="mEra"></div>
+      <h3 class="big anim" id="mTitle"></h3>
+      <ul class="facts anim" id="mFacts"></ul>
+      <div class="txt anim" id="mTxt"></div>
+      <div class="panel-nav">
+        <button class="btn small ghost" type="button" id="mPrev">→ المرحلة اللي قبلها</button>
+        <button class="btn small" type="button" id="mNext">المرحلة اللي بعدها ←</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="f-title">التحطيب المصري</div>
+    <p>معرض تفاعلي عن فن العصا المصري، من مصر القديمة لأفراح النهارده.</p>
+    <a class="btn small" href="#top">ارجع للبداية ↑</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
